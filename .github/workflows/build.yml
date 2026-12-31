@@ -16,16 +16,17 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Install Flet
         run: pip install flet
 
       - name: Build APK
-        run: flet build apk --verbose
+        run: flet build apk --verbose --yes
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: my-flet-app-apk
           path: build/apk/*.apk
+      
