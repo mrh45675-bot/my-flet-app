@@ -1,0 +1,18 @@
+[project]
+name = "my-flet-app"
+version = "1.0.0"
+description = "My Flet App"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flet",
+]
+
+[tool.flet]
+org = "com.example"
+product = "My Flet App"
+company = "Example"
+copyright = "Copyright 2026 Example"
+
+[tool.flet.app]
+path = "."
