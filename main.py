@@ -1,20 +1,18 @@
 import flet as ft
 
 def main(page: ft.Page):
-    page.title = "تطبيقي"
-    page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+    page.title = "تطبيقي الأول"
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
+    page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
-    counter = ft.Text("0", size=50, weight=ft.FontWeight.BOLD)
+    text = ft.Text("أهلاً بيك في تطبيقي 👋", size=24)
 
-    def add(e):
-        counter.value = str(int(counter.value) + 1)
+    def button_clicked(e):
+        text.value = "برافو! ضغطت الزر 🎉"
         page.update()
 
-    page.add(
-        ft.Text("أهلاً بيك في تطبيقي", size=24),
-        counter,
-        ft.ElevatedButton("اضغط هنا", on_click=add),
-    )
+    button = ft.Button(content="اضغط هنا", on_click=button_clicked)
+
+    page.add(text, button)
 
 ft.run(main)
